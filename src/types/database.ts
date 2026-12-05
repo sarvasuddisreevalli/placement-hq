@@ -1,6 +1,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
-export type Difficulty = 'easy' | 'medium' | 'hard'
+export type Difficulty = 'normal' | 'medium' | 'hard'
 export type TaskStatus = 'not_started' | 'in_progress' | 'completed'
 export type Priority = 'high' | 'medium' | 'low'
 export type ThemeMode = 'dark' | 'light'

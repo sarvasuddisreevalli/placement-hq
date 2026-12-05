@@ -12,6 +12,21 @@ alter table public.xp_transactions enable row level security;
 alter table public.user_achievements enable row level security;
 
 -- Catalog is readable by the signed-in owner only (no public/anon access).
+drop policy if exists "authenticated read phases" on public.phases;
+drop policy if exists "authenticated read tracks" on public.tracks;
+drop policy if exists "authenticated read topics" on public.topics;
+drop policy if exists "authenticated read specializations" on public.specializations;
+drop policy if exists "authenticated read achievements" on public.achievements;
+drop policy if exists "owner read profile" on public.profiles;
+drop policy if exists "owner update profile" on public.profiles;
+drop policy if exists "owner insert profile" on public.profiles;
+drop policy if exists "owner all user_specializations" on public.user_specializations;
+drop policy if exists "owner all user_tasks" on public.user_tasks;
+drop policy if exists "owner all daily_tasks" on public.daily_tasks;
+drop policy if exists "owner all study_sessions" on public.study_sessions;
+drop policy if exists "owner all xp_transactions" on public.xp_transactions;
+drop policy if exists "owner all user_achievements" on public.user_achievements;
+
 create policy "authenticated read phases" on public.phases
   for select to authenticated using (true);
 create policy "authenticated read tracks" on public.tracks

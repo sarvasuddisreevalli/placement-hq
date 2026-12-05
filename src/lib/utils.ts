@@ -41,8 +41,8 @@ export function startOfWeekISO(date = new Date()) {
 
 export function xpForDifficulty(difficulty: string) {
   if (difficulty === 'hard') return 30
-  if (difficulty === 'easy') return 10
-  return 20
+  if (difficulty === 'medium') return 20
+  return 10
 }
 
 export function statusLabel(status: string) {
@@ -59,8 +59,8 @@ export function priorityLabel(priority: string) {
 
 export function difficultyLabel(difficulty: string) {
   if (difficulty === 'hard') return 'Hard'
-  if (difficulty === 'easy') return 'Easy'
-  return 'Medium'
+  if (difficulty === 'medium') return 'Medium'
+  return 'Normal'
 }
 
 const LEVELS = [

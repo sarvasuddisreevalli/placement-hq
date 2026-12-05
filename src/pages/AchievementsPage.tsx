@@ -115,7 +115,7 @@ export function AchievementsPage() {
               </p>
               <h3 className="text-xl font-semibold">{totalXp.toLocaleString()} XP Earned</h3>
               <p className="text-xs text-muted-foreground">
-                Easy: +10 XP · Medium: +20 XP · Hard: +30 XP · Track Bonus: +100 XP · Phase Bonus: +500 XP
+                Normal: +10 XP · Medium: +20 XP · Hard: +30 XP · Track Bonus: +100 XP · Phase Bonus: +500 XP
               </p>
             </div>
           </div>

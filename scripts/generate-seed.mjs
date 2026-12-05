@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const hardHints =
   /dynamic programming|graphs|shortest path|tries|advanced problem|segment trees|fenwick|network flow|distributed|kubernetes|transformers|cap theorem|consistent hashing|fine-tuning|spark|kafka|owasp|clean architecture|domain-driven|system design|sharding|microservices|jvm internals|garbage collection|advanced concurrency|multimodal|helm|terraform/i
-const easyHints =
+const normalHints =
   /html$|css$|fundamentals|linux commands|percentages|ratios$|git & github$|self introduction|organize repositories|write readme|html$|css$/i
 
 function difficulty(title, trackName) {
@@ -14,7 +14,7 @@ function difficulty(title, trackName) {
     }
   }
   if (hardHints.test(title)) return 'hard'
-  if (easyHints.test(title)) return 'easy'
+  if (normalHints.test(title)) return 'normal'
   return 'medium'
 }
 
@@ -508,7 +508,7 @@ ${topicRows.join(',\n')}
 ) as v(phase_slug, track_slug, title, group_label, sort_order, difficulty)
 join public.phases p on p.slug = v.phase_slug
 join public.tracks t on t.slug = v.track_slug and t.phase_id = p.id
-on conflict (track_id, title) do update
+on conflict (track_id, group_key, title) do update
 set group_label = excluded.group_label,
     sort_order = excluded.sort_order,
     default_difficulty = excluded.default_difficulty;

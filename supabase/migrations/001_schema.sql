@@ -26,11 +26,12 @@ create table if not exists public.topics (
   track_id uuid not null references public.tracks(id) on delete cascade,
   title text not null,
   group_label text,
-  default_difficulty text not null default 'medium'
-    check (default_difficulty in ('easy', 'medium', 'hard')),
+  default_difficulty text not null default 'normal'
+    check (default_difficulty in ('normal', 'medium', 'hard')),
   sort_order integer not null,
+  group_key text generated always as (coalesce(group_label, '')) stored,
   created_at timestamptz not null default now(),
-  unique (track_id, title)
+  constraint topics_unique_in_group unique (track_id, group_key, title)
 );
 
 create table if not exists public.specializations (
@@ -71,8 +72,8 @@ create table if not exists public.user_tasks (
     check (status in ('not_started', 'in_progress', 'completed')),
   priority text not null default 'medium'
     check (priority in ('high', 'medium', 'low')),
-  difficulty text not null default 'medium'
-    check (difficulty in ('easy', 'medium', 'hard')),
+  difficulty text not null default 'normal'
+    check (difficulty in ('normal', 'medium', 'hard')),
   start_date date,
   deadline date,
   completion_date timestamptz,
@@ -201,3 +202,23 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Blocks every account after the first. Create the owner in the Supabase dashboard, then leave public sign-up disabled.
+create or replace function public.enforce_single_owner()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from auth.users) >= 1 then
+    raise exception 'Registration is closed. Placement HQ allows one owner account.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists enforce_single_owner on auth.users;
+create trigger enforce_single_owner
+  before insert on auth.users
+  for each row execute function public.enforce_single_owner();

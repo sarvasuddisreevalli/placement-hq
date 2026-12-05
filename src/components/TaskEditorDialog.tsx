@@ -135,7 +135,7 @@ export function TaskEditorDialog({
                 value={draft.difficulty}
                 onChange={(e) => setDraft({ ...draft, difficulty: e.target.value as Difficulty })}
               >
-                <option value="easy">Easy (10 XP)</option>
+                <option value="normal">Normal (10 XP)</option>
                 <option value="medium">Medium (20 XP)</option>
                 <option value="hard">Hard (30 XP)</option>
               </Select>
